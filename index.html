@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Kamu, yang Telah Hadir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Musik Latar -->
+  <audio id="bgMusic" loop>
+    <source src="assets/audio/musik.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Tombol Kontrol Musik -->
+  <button id="musicToggle" class="music-btn hidden" aria-label="Toggle Musik">
+    <span id="musicIcon">🎵</span>
+  </button>
+
+  <!-- Partikel Kelopak / Cahaya Melayang -->
+  <div id="particles-container"></div>
+
+  <!-- STAGE 1: Amplop Pembuka -->
+  <main id="envelope-stage" class="stage active">
+    <p class="hint-text">Ada pesan kecil untukmu...</p>
+    
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope" id="envelope">
+        <div class="flap top"></div>
+        <div class="flap left"></div>
+        <div class="flap right"></div>
+        <div class="flap bottom"></div>
+        <div class="letter-preview">
+          <span>Untukmu ❤️</span>
+        </div>
+        <div class="wax-seal" id="openBtn">
+          <span>Buka</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- STAGE 2: Isi Surat & Galeri Kenangan -->
+  <section id="letter-stage" class="stage hidden">
+    <div class="letter-card">
+      <header class="letter-header">
+        <span class="date-tag">Sebuah Catatan Kecil</span>
+        <h1>Terima Kasih Telah Hadir</h1>
+      </header>
+
+      <div class="letter-body">
+        <p>Hai,</p>
+        <p id="typewriter-text"></p>
+      </div>
+
+      <!-- Galeri Polaroid -->
+      <div class="gallery-section" id="gallerySection">
+        <h2>Potongan Cerita Kita</h2>
+        <div class="polaroid-grid">
+          <figure class="polaroid" style="--rot: -3deg;">
+            <img src="assets/images/foto1.jpg" alt="Kenangan 1" />
+            <figcaption>Awal cerita</figcaption>
+          </figure>
+          <figure class="polaroid" style="--rot: 2deg;">
+            <img src="assets/images/foto2.jpg" alt="Kenangan 2" />
+            <figcaption>Momen favorit</figcaption>
+          </figure>
+          <figure class="polaroid" style="--rot: -2deg;">
+            <img src="assets/images/foto3.jpg" alt="Kenangan 3" />
+            <figcaption>Selalu bersyukur</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="letter-footer">
+        <p>Dengan sepenuh hati,</p>
+        <p class="signature">Seseorang yang selalu bersyukur memilikimu</p>
+        <button id="replayBtn" class="secondary-btn">Tutup Amplop Lagi</button>
+      </footer>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
