@@ -1,0 +1,387 @@
+:root {
+  --bg-cream: #fdf8f5;
+  --bg-blush: #f7e6e1;
+  --envelope-main: #e8c5bd;
+  --envelope-dark: #d6aba1;
+  --envelope-light: #f2d7d0;
+  --seal-red: #9e2a2b;
+  --text-dark: #3a2e2c;
+  --text-muted: #7a6662;
+  --card-white: #fffdfb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: radial-gradient(circle at top, var(--bg-cream), var(--bg-blush));
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Partikel Latar */
+#particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  background: rgba(214, 171, 161, 0.45);
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-105vh) scale(0.6); opacity: 0; }
+}
+
+/* Stage Management */
+.stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.stage.hidden {
+  display: none;
+  opacity: 0;
+}
+
+/* STAGE 1: Amplop */
+#envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+#envelope-stage.hidden {
+  display: none;
+}
+
+.hint-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
+  animation: pulseText 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseText {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 320px;
+  height: 210px;
+  cursor: pointer;
+  filter: drop-shadow(0 18px 30px rgba(82, 52, 46, 0.16));
+  transition: transform 0.35s ease;
+}
+
+.envelope-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--envelope-dark);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Kertas di dalam amplop */
+.letter-preview {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88%;
+  height: 82%;
+  background: var(--card-white);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 22px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  z-index: 2;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lipatan Amplop */
+.flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flap.top {
+  background: var(--envelope-main);
+  clip-path: polygon(0 0, 100% 0, 50% 56%);
+  transform-origin: top;
+  z-index: 4;
+  transition: transform 0.7s ease, z-index 0.2s 0.35s;
+}
+
+.flap.left {
+  background: var(--envelope-light);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  z-index: 3;
+}
+
+.flap.right {
+  background: var(--envelope-light);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  z-index: 3;
+}
+
+.flap.bottom {
+  background: var(--envelope-main);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 3;
+}
+
+/* Segel Lilin */
+.wax-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  background: radial-gradient(circle at 30% 30%, #b83738, var(--seal-red));
+  border-radius: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fceeed;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(158, 42, 43, 0.45);
+  transition: transform 0.3s ease, opacity 0.4s ease;
+}
+
+/* Animasi Saat Amplop Dibuka */
+.envelope.open .flap.top {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+}
+
+.envelope.open .letter-preview {
+  transform: translate(-50%, -45%);
+}
+
+/* STAGE 2: Surat Utama */
+#letter-stage {
+  padding: 40px 18px 70px;
+  max-width: 680px;
+  margin: 0 auto;
+  animation: fadeSlideUp 0.9s ease forwards;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-card {
+  background: var(--card-white);
+  border-radius: 16px;
+  padding: 42px 32px;
+  box-shadow: 0 20px 50px rgba(68, 45, 40, 0.08);
+  border: 1px solid rgba(214, 171, 161, 0.35);
+}
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(214, 171, 161, 0.3);
+  padding-bottom: 20px;
+}
+
+.date-tag {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+}
+
+.letter-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-top: 8px;
+  color: var(--text-dark);
+}
+
+.letter-body {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-dark);
+  margin-bottom: 36px;
+}
+
+.letter-body p {
+  margin-bottom: 16px;
+}
+
+#typewriter-text {
+  white-space: pre-line;
+}
+
+/* Galeri Polaroid */
+.gallery-section {
+  margin: 34px 0;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.gallery-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 22px;
+  color: var(--text-muted);
+}
+
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+}
+
+.polaroid {
+  background: #fff;
+  padding: 10px 10px 24px;
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transform: rotate(var(--rot));
+  transition: transform 0.3s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+  z-index: 2;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.polaroid figcaption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  text-align: center;
+  margin-top: 10px;
+  color: var(--text-muted);
+}
+
+.letter-footer {
+  margin-top: 32px;
+  text-align: right;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--text-dark);
+  margin-top: 4px;
+}
+
+.secondary-btn {
+  margin-top: 28px;
+  background: transparent;
+  border: 1px solid var(--envelope-dark);
+  color: var(--text-muted);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.secondary-btn:hover {
+  background: var(--bg-blush);
+  color: var(--text-dark);
+}
+
+/* Tombol Musik */
+.music-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 171, 161, 0.5);
+  background: rgba(255, 253, 251, 0.85);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.music-btn.hidden {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .letter-card {
+    padding: 28px 20px;
+  }
+  .letter-header h1 {
+    font-size: 1.8rem;
+  }
+}
