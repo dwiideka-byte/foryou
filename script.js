@@ -1,9 +1,9 @@
-// Teks surat romantis (silakan ubah kalimatnya sesuai kata-katamu sendiri)
-const messageContent = `Mungkin aku tidak selalu pandai merangkai kata yang indah, tapi ada satu hal yang selalu pasti: kehadiranmu membawa warna yang berbeda dalam hari-hariku.
+// Teks surat romantis yang sudah disesuaikan
+const messageContent = `Terima kasih sudah hadir di hidupku dan menjadi bagian dari cerita indah yang sedang aku jalani. Aku bersyukur bisa mengenal dan memiliki seseorang sepertimu.
 
-Terima kasih sudah hadir, menemani langkah-langkah kecil, dan menjadi alasan di balik banyak senyum yang muncul tanpa kusadari. Setiap obrolan sederhana dan waktu yang kita lewati selalu punya ruang tersendiri yang sangat kusyukuri.
+Meskipun jarak membuat kita tidak bisa selalu bersama, kamu tetap menjadi seseorang yang istimewa di hatiku. Terima kasih sudah bertahan, memahami, dan tetap mengusahakan hubungan ini.
 
-Semoga ke depannya, masih banyak cerita baik yang bisa kita tulis bersama.`;
+Semoga jarak ini hanya sementara, sampai nanti kita bisa menikmati kebersamaan tanpa harus dipisahkan oleh kilometer. Aku berharap kita tetap saling memilih, sampai semua rindu berubah menjadi pertemuan. ❤️`;
 
 const envelopeWrapper = document.getElementById('envelopeWrapper');
 const envelope = document.getElementById('envelope');
